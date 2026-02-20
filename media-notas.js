@@ -1,13 +1,17 @@
 //calculadora média escolar
 
-let quadrimestre1 = 8;
-let quadrimestre2 = 7;
-let quadrimestre3 = 9;
-let media = (quadrimestre1 + quadrimestre2 + quadrimestre3) / 3;
+const notas = [10, 8, 9, 7, 6];
+let media = null;
 let resultado = '';
 
+notas.push(5);
+
 function calcularMedia(){
-        if (media <= 5){
+    for (let i = 0; i < notas.length; i++) {
+    const nota = notas[i];
+    media = (nota / notas.length) + media;
+    }
+    if (media <= 5){
         resultado = 'Reprovado';
     } else if(media > 5 && media < 7){
        resultado = 'Recuperação';
